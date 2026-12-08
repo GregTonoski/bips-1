@@ -50,10 +50,10 @@ Multiple parties are actively investing significant research and development in 
 ASICBoost proves the concept.
 <ref name="asicboost">[https://arxiv.org/abs/1604.00575 Timo Hanke: AsicBoost - A Speedup for Bitcoin Mining]</ref>
 
-This document specifies the change of the Bitcoin's proof of work's algorithm from SHA-256d to BLAKE2b. The purpose of the change is to remedy the SHA-256d issue and restore normal operation of the Bitcoin network after the disruption.
+This document specifies the change of the Bitcoin's proof of work's algorithm from SHA-256d to BLAKE2b. The purpose of the change is to remedy the insecure SHA-256d algorithm for proof-of-work mechanism and restore normal operation of the Bitcoin network after the disruption.
 Pre-existing SHA256d ASICs are not compatible with the BLAKE2b-based proof-of-work mechanism.
 
-Since the proof-of-work recovery already requires every node to upgrade, this specification also addresses long-standing header and mining-protocol problems that were previously impractical to fix:
+In addition to the proof-of-work algorithm change, this document specifies long-standing header and mining-protocol issues that were previously impractical to fix due to break of the backward compatibility (hard-fork):
 
 * the transaction count is committed to properly address CVE-2017-12842<ref>[https://bitcoinops.org/en/topics/merkle-tree-vulnerabilities/ Bitcoin Optech: Merkle tree vulnerabilities and CVE-2017-12842]</ref>;
 * hashing hardware can roll timestamps without learning the real block time;
