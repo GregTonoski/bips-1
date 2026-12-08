@@ -28,30 +28,30 @@ That material is incorporated by reference and is not repeated here.
 <ref name="bip110">[[bip-0110.mediawiki|BIP 110: Reduced Data Temporary Softfork]]</ref>
 
 When BIP 110's mandatory-signalling rules took effect at block 961,632 on 2026-08-08, nearly all then-existing SHA256d miners deliberately produced blocks that violated those consensus rules.
-Those blocks were invalid Bitcoin blocks.
-By extending the invalid blocks instead of Bitcoin's valid chain, the miners attempted a hostile hard fork.
-Because it lacked consensus, the attempt failed to change Bitcoin's rules and instead produced a separate chain:
-the data-storage altcoin referred to here as "Spamcoin".
+Those blocks were invalid ones and rejected by Bitcoin nodes.
+By extending the Chinese organisation Antpool's blockchain with the invalid blocks instead of Bitcoin's valid chain, the miners attempted a hostile hard fork.
+The attempt didn't cause catastrophic failure of Bitcoin and instead produced a separate chain:
+the file store and centrally managed alt-coin referred to here as "Spamcoin".
 
-Spamcoin's operators and supporters subsequently began a coordinated propaganda and social-engineering campaign--a psyop--to convince users that their invalid chain was Bitcoin and that the valid Bitcoin chain had instead forked away.
+Spamcoin's operators and supporters coordinated propaganda and social-engineering campaign--a psyop--to convince the public that the AntPool blockchain was the Bitcoin one.
 
 Bitcoin produced blocks 961,632 and 961,633 but then nearly stalled.
 Block production at the time implied a remaining Bitcoin hash rate near 0.15% of the pre-split total.
 At that rate, reaching the next 2,016-block difficulty adjustment would have taken approximately 25 years.
-The chain retained a SHA256d difficulty of approximately 127.48 trillion despite having only a small fraction of the hash rate that established it.
+The network retained the SHA256d difficulty threshold of approximately 127.48 trillion and continued with a small fraction of the hash-power required to acheive an average rate of a block per 10 minutes.
 
-Continuing with SHA256d would leave Bitcoin dependent on the return of miners who had already chosen to mine Spamcoin's invalid chain.
-It would also leave those miners able to redirect their ASICs back to Bitcoin and overwhelm the remaining chain at will.
+Continuing with SHA256d would have left Bitcoin dependent on the return of miners who had already chosen to mine Spamcoin's.
+It would have also left those miners able to redirect their ASICs back to Bitcoin and overwhelm the remaining chain at will causing disruption, e.g. blocking transaction by ousting blocks of honest nodes.
 
-SHA256d proof of work has also suffered algorithmic breaks.
-ASICBoost showed that specialized hardware can avoid a substantial part of the computation that SHA256d proof of work is meant to require, by exploiting the structure of SHA256d and the block header.
-Such a shortcut, once discovered, rewards whoever controls it rather than whoever performs the most honest work.
+Besides, SHA256d algorithm for proof-of-work mechanism has suffered algorithmic breaks.
+The ASICBoost technique showed that specialized hardware can avoid a substantial part of the computation that SHA256d-based proof-of-work mechanism is meant to require, by exploiting the structure of SHA256d and a block header.
+ASICBoost creates unfair advantage to its gatekeepers and so hinders decentralization.
 Multiple parties are actively investing significant research and development in further breaking SHA256d proof of work, with credible hope of success.
 ASICBoost proves the concept.
 <ref name="asicboost">[https://arxiv.org/abs/1604.00575 Timo Hanke: AsicBoost - A Speedup for Bitcoin Mining]</ref>
 
-This specification changes Bitcoin's proof of work to BLAKE2b.
-Existing SHA256d ASICs cannot mine the new proof of work, allowing a new miner set to restore chain progress and security.
+This document specifies the change of the Bitcoin's proof of work's algorithm from SHA-256d to BLAKE2b. The purpose of the change is to remedy the SHA-256d issue and restore normal operation of the Bitcoin network after the disruption.
+Pre-existing SHA256d ASICs are not compatible with the BLAKE2b-based proof-of-work mechanism.
 
 Since the proof-of-work recovery already requires every node to upgrade, this specification also addresses long-standing header and mining-protocol problems that were previously impractical to fix:
 
