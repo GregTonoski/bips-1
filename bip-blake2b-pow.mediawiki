@@ -71,7 +71,7 @@ In addition to the proof-of-work algorithm change, this document specifies long-
 <ref>[[bip-0340.mediawiki|BIP 340: Schnorr Signatures for secp256k1]]</ref>
 The tags in this document are case-sensitive ASCII strings.
 
-In this document, <code>BLAKE2b(message)</code> means unkeyed BLAKE2b with a 256-bit digest.
+In this document, <code>BLAKE2b(message)</code> means unkeyed BLAKE2b<ref>[https://www.blake2.net/]</ref> with a 256-bit digest.
 
 Except where this document explicitly gives an integer interpretation, fields and intermediate values are exact bit strings, which have no endianness.
 Integer fields used as hashing inputs are encoded as unsigned little-endian integers of the field's bit length.
